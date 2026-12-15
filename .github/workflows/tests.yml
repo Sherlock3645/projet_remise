@@ -1,0 +1,29 @@
+name: Tests unitaires PHP
+
+on:
+  push:
+    branches:
+      - uc-formulaire
+  pull_request:
+    branches:
+      - uc-formulaire
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Installer les dependances
+        run: composer install --prefer-dist --no-progress
+
+      - name: Lancer les tests
+        run: vendor/bin/phpunit

@@ -1,0 +1,19 @@
+{
+    "name": "etudiant/projet-remise",
+    "description": "Application PHP de calcul de remise",
+    "type": "project",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "classmap": [
+            "src/"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
